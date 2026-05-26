@@ -27,10 +27,11 @@ import java.util.logging.Logger;
  * Icon is from
  * <a href="https://fontawesome.com/icons/clipboard-check?style=solid">Font
  * Awesome</a>.
- * 
+ *
  * @author Randall Wood
  */
-@SuppressWarnings("java:S115") // static names include names of methods
+// static names include names of methods
+@SuppressWarnings("java:S115")
 public class VerifyingValidatorBeanInfo extends AbstractValidatorBeanInfo {
 
     // Bean descriptor
@@ -41,25 +42,22 @@ public class VerifyingValidatorBeanInfo extends AbstractValidatorBeanInfo {
 
     // Property identifiers
     private static final int PROPERTY_propertyChangeListeners = 0;
+
     private static final int PROPERTY_toolTipText = 1;
+
     private static final int PROPERTY_validation = 2;
 
     // Property array
     /* lazy PropertyDescriptor */
     private static PropertyDescriptor[] getPdescriptor() {
         PropertyDescriptor[] properties = new PropertyDescriptor[3];
-
         try {
-            properties[PROPERTY_propertyChangeListeners] = new PropertyDescriptor("propertyChangeListeners",
-                    VerifyingValidator.class, "getPropertyChangeListeners", null);
-            properties[PROPERTY_toolTipText] = new PropertyDescriptor("toolTipText", VerifyingValidator.class,
-                    "getToolTipText", "setToolTipText");
-            properties[PROPERTY_validation] = new PropertyDescriptor("validation", VerifyingValidator.class,
-                    "getValidation", null);
+            properties[PROPERTY_propertyChangeListeners] = new PropertyDescriptor("propertyChangeListeners", VerifyingValidator.class, "getPropertyChangeListeners", null);
+            properties[PROPERTY_toolTipText] = new PropertyDescriptor("toolTipText", VerifyingValidator.class, "getToolTipText", "setToolTipText");
+            properties[PROPERTY_validation] = new PropertyDescriptor("validation", VerifyingValidator.class, "getValidation", null);
         } catch (IntrospectionException e) {
             Logger.getLogger(JInputValidatorBeanInfo.class.getName()).log(Level.SEVERE, e.getMessage(), e);
         }
-
         return properties;
     }
 
@@ -79,7 +77,7 @@ public class VerifyingValidatorBeanInfo extends AbstractValidatorBeanInfo {
      */
     @Override
     public BeanDescriptor getBeanDescriptor() {
-        return getBdescriptor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +95,6 @@ public class VerifyingValidatorBeanInfo extends AbstractValidatorBeanInfo {
      */
     @Override
     public PropertyDescriptor[] getPropertyDescriptors() {
-        return getPdescriptor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

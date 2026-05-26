@@ -16,7 +16,6 @@
 package com.github.rhwood.jinputvalidator;
 
 import java.util.function.Predicate;
-
 import javax.swing.JComponent;
 import javax.swing.text.JTextComponent;
 
@@ -35,11 +34,13 @@ public class PredicateValidator extends JInputValidator {
      * name)
      */
     private final Predicate<String> fPredicate;
+
     /**
      * The validation to use when the predicate returns true. (f for "field"
      * to avoid conflict with parameter name)
      */
     private final Validation fValid;
+
     /**
      * The validation to use when the predicate returns false. (f for "field"
      * to avoid conflict with parameter name)
@@ -58,10 +59,7 @@ public class PredicateValidator extends JInputValidator {
      *                  {@link Predicate#test(java.lang.Object)}
      *                  method of the predicate returns false
      */
-    public PredicateValidator(
-        final JComponent component,
-        final Predicate<String> predicate,
-        final Validation invalid) {
+    public PredicateValidator(final JComponent component, final Predicate<String> predicate, final Validation invalid) {
         this(component, predicate, invalid, true, true);
     }
 
@@ -83,20 +81,8 @@ public class PredicateValidator extends JInputValidator {
      *                    {@code false} to always return {@code true} for that
      *                    method.
      */
-    public PredicateValidator(
-        final JComponent component,
-        final Predicate<String> predicate,
-        final Validation invalid,
-        final boolean onInput,
-        final boolean isVerifying) {
-        this(
-            component,
-            predicate,
-            invalid,
-            null,
-            onInput,
-            isVerifying,
-            JInputValidatorPreferences.getPreferences());
+    public PredicateValidator(final JComponent component, final Predicate<String> predicate, final Validation invalid, final boolean onInput, final boolean isVerifying) {
+        this(component, predicate, invalid, null, onInput, isVerifying, JInputValidatorPreferences.getPreferences());
     }
 
     /**
@@ -122,14 +108,7 @@ public class PredicateValidator extends JInputValidator {
      * @param preferences the preferences to use to draw the validation icons;
      *                    must not be null
      */
-    public PredicateValidator(
-        final JComponent component,
-        final Predicate<String> predicate,
-        final Validation invalid,
-        final Validation valid,
-        final boolean onInput,
-        final boolean isVerifying,
-        final JInputValidatorPreferences preferences) {
+    public PredicateValidator(final JComponent component, final Predicate<String> predicate, final Validation invalid, final Validation valid, final boolean onInput, final boolean isVerifying, final JInputValidatorPreferences preferences) {
         super(component, onInput, isVerifying, preferences);
         this.fPredicate = predicate;
         this.fInvalid = new Validation(invalid, preferences);
@@ -151,17 +130,7 @@ public class PredicateValidator extends JInputValidator {
      * @return the Validation for the valid or invalid states as appropriate
      */
     @Override
-    protected Validation getValidation(
-        final JComponent input,
-        final JInputValidatorPreferences preferences) {
-        if (input instanceof JTextComponent) {
-            JTextComponent textInput = (JTextComponent) input;
-            return new Validation(
-                fPredicate.test(textInput.getText()) ? fValid : fInvalid,
-                preferences);
-        } else {
-            return getNoneValidation();
-        }
+    protected Validation getValidation(final JComponent input, final JInputValidatorPreferences preferences) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

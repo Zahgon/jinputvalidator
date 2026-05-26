@@ -68,71 +68,87 @@ public final class JInputValidatorPreferences {
      * Default color for {@link Validation.Type#DANGER} as HTML color code.
      */
     public static final int DEFAULT_DANGER_COLOR = 0xC9190B;
+
     /**
      * Default color for {@link Validation.Type#INFORMATION} as HTML color code.
      */
     public static final int DEFAULT_INFORMATION_COLOR = 0x73BCF7;
+
     /**
      * Default color for {@link Validation.Type#SUCCESS} as HTML color code.
      */
     public static final int DEFAULT_SUCCESS_COLOR = 0x92D400;
+
     /**
      * Default color for {@link Validation.Type#UNKNOWN} as HTML color code.
      */
     public static final int DEFAULT_UNKNOWN_COLOR = 0x73BCF7;
+
     /**
      * Default color for {@link Validation.Type#WARNING} as HTML color code.
      */
     public static final int DEFAULT_WARNING_COLOR = 0xF0AB00;
+
     /**
      * Path to default font.
      */
-    private static final String DEFAULT_FONT_PATH =
-        "/com/github/rhwood/jinputvalidator/Font Awesome 5 Free-Solid-900.otf";
+    private static final String DEFAULT_FONT_PATH = "/com/github/rhwood/jinputvalidator/Font Awesome 5 Free-Solid-900.otf";
+
     /**
      * The default preferences instance.
      */
     private static JInputValidatorPreferences defaultPreferences = null;
+
     /**
      * The font used to display validation icons.
      */
     private final Font font;
+
     /**
      * The icon for {@link Validation.Type#UNKNOWN}.
      */
     private final String unknownIcon;
+
     /**
      * The color for {@link Validation.Type#UNKNOWN}.
      */
     private final Color unknownColor;
+
     /**
      * The icon for {@link Validation.Type#INFORMATION}.
      */
     private final String informationIcon;
+
     /**
      * The color for {@link Validation.Type#INFORMATION}.
      */
     private final Color informationColor;
+
     /**
      * The icon for {@link Validation.Type#SUCCESS}.
      */
     private final String successIcon;
+
     /**
      * The color for {@link Validation.Type#SUCCESS}.
      */
     private final Color successColor;
+
     /**
      * The icon for {@link Validation.Type#WARNING}.
      */
     private final String warningIcon;
+
     /**
      * The color for {@link Validation.Type#WARNING}.
      */
     private final Color warningColor;
+
     /**
      * The icon for {@link Validation.Type#DANGER}.
      */
     private final String dangerIcon;
+
     /**
      * The color for {@link Validation.Type#DANGER}.
      */
@@ -143,56 +159,26 @@ public final class JInputValidatorPreferences {
     }
 
     private JInputValidatorPreferences(final Preferences preferences) {
-        Preferences defaults = Preferences.userNodeForPackage(
-            JInputValidatorPreferences.class);
-        String fontName = preferences.get(
-            "font",
-            defaults.get("font", DEFAULT_FONT_PATH));
+        Preferences defaults = Preferences.userNodeForPackage(JInputValidatorPreferences.class);
+        String fontName = preferences.get("font", defaults.get("font", DEFAULT_FONT_PATH));
         Font f;
         try {
-            f = Font.createFont(
-                Font.TRUETYPE_FONT,
-                JInputValidatorPreferences.class.getResourceAsStream(fontName));
+            f = Font.createFont(Font.TRUETYPE_FONT, JInputValidatorPreferences.class.getResourceAsStream(fontName));
         } catch (FontFormatException | IOException ex) {
-            Logger.getLogger(JInputValidatorPreferences.class.getName()).log(
-                Level.SEVERE,
-                ex,
-                () -> String.format(
-                    "Unable to get Font resource named %s",
-                    fontName));
+            Logger.getLogger(JInputValidatorPreferences.class.getName()).log(Level.SEVERE, ex, () -> String.format("Unable to get Font resource named %s", fontName));
             f = new JLabel().getFont();
         }
         font = f;
-        dangerIcon = preferences.get(
-            "danger.icon",
-            defaults.get("danger.icon", "\uf06a"));
-        dangerColor = new Color(preferences.getInt(
-            "danger.color",
-            defaults.getInt("danger.color", DEFAULT_DANGER_COLOR)));
-        informationIcon = preferences.get(
-            "information.icon",
-            defaults.get("information.icon", "\uf05a"));
-        informationColor = new Color(preferences.getInt(
-            "information.color",
-            defaults.getInt("information.color", DEFAULT_INFORMATION_COLOR)));
-        successIcon = preferences.get(
-            "success.icon",
-            defaults.get("success.icon", "\uf058"));
-        successColor = new Color(preferences.getInt(
-            "success.color",
-            defaults.getInt("success.color", DEFAULT_SUCCESS_COLOR)));
-        unknownIcon = preferences.get(
-            "unknown.icon",
-            defaults.get("unknown.icon", "\uf059"));
-        unknownColor = new Color(preferences.getInt(
-            "unknown.color",
-            defaults.getInt("unknown.color", DEFAULT_UNKNOWN_COLOR)));
-        warningIcon = preferences.get(
-            "warning.icon",
-            defaults.get("warning.icon", "\uf071"));
-        warningColor = new Color(preferences.getInt(
-            "warning.color",
-            defaults.getInt("warning.color", DEFAULT_WARNING_COLOR)));
+        dangerIcon = preferences.get("danger.icon", defaults.get("danger.icon", "\uf06a"));
+        dangerColor = new Color(preferences.getInt("danger.color", defaults.getInt("danger.color", DEFAULT_DANGER_COLOR)));
+        informationIcon = preferences.get("information.icon", defaults.get("information.icon", "\uf05a"));
+        informationColor = new Color(preferences.getInt("information.color", defaults.getInt("information.color", DEFAULT_INFORMATION_COLOR)));
+        successIcon = preferences.get("success.icon", defaults.get("success.icon", "\uf058"));
+        successColor = new Color(preferences.getInt("success.color", defaults.getInt("success.color", DEFAULT_SUCCESS_COLOR)));
+        unknownIcon = preferences.get("unknown.icon", defaults.get("unknown.icon", "\uf059"));
+        unknownColor = new Color(preferences.getInt("unknown.color", defaults.getInt("unknown.color", DEFAULT_UNKNOWN_COLOR)));
+        warningIcon = preferences.get("warning.icon", defaults.get("warning.icon", "\uf071"));
+        warningColor = new Color(preferences.getInt("warning.color", defaults.getInt("warning.color", DEFAULT_WARNING_COLOR)));
     }
 
     /**
@@ -206,10 +192,7 @@ public final class JInputValidatorPreferences {
      * @return the default preferences
      */
     public static synchronized JInputValidatorPreferences getPreferences() {
-        if (defaultPreferences == null) {
-            defaultPreferences = new JInputValidatorPreferences();
-        }
-        return defaultPreferences;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,9 +206,8 @@ public final class JInputValidatorPreferences {
      * @param preferences the preferences to use
      * @return the preferences for a specific scenario
      */
-    public static JInputValidatorPreferences getPreferences(
-        final Preferences preferences) {
-        return new JInputValidatorPreferences(preferences);
+    public static JInputValidatorPreferences getPreferences(final Preferences preferences) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,7 +216,7 @@ public final class JInputValidatorPreferences {
      * @return the font
      */
     public Font getFont() {
-        return font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,22 +229,7 @@ public final class JInputValidatorPreferences {
      *         {@link Validation.Type#NONE} or not recognized
      */
     public String getIcon(final Validation.Type type) {
-        switch (type) {
-            case UNKNOWN:
-                return unknownIcon;
-            case INFORMATION:
-                return informationIcon;
-            case SUCCESS:
-                return successIcon;
-            case WARNING:
-                return warningIcon;
-            case DANGER:
-                return dangerIcon;
-            case NONE:
-            default:
-                // ignored, so return empty string
-                return "";
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -273,21 +240,6 @@ public final class JInputValidatorPreferences {
      *         type is {@link Validation.Type#NONE} or not recognized
      */
     public Color getColor(final Validation.Type type) {
-        switch (type) {
-            case UNKNOWN:
-                return unknownColor;
-            case INFORMATION:
-                return informationColor;
-            case SUCCESS:
-                return successColor;
-            case WARNING:
-                return warningColor;
-            case DANGER:
-                return dangerColor;
-            case NONE:
-            default:
-                // ignored, so return anything
-                return SystemColor.textText;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

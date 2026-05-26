@@ -8,15 +8,16 @@ import java.beans.PropertyChangeListener;
 import java.beans.SimpleBeanInfo;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-
 import javax.swing.InputVerifier;
 import javax.swing.JComponent;
 
 // package private
-@SuppressWarnings("java:S115") // static names include names of methods
+// static names include names of methods
+@SuppressWarnings("java:S115")
 class AbstractValidatorBeanInfo extends SimpleBeanInfo {
 
     private static final String ICON_NAME_COLOR_16 = "resources/clipboard-check.png";
+
     private static final String ICON_NAME_COLOR_32 = "resources/clipboard-check@2x.png";
 
     // EventSet identifiers
@@ -24,60 +25,53 @@ class AbstractValidatorBeanInfo extends SimpleBeanInfo {
 
     // EventSet array
     /* lazy EventSetDescriptor */
-
     private static EventSetDescriptor[] getEventSetDescriptor() {
         EventSetDescriptor[] eventSets = new EventSetDescriptor[1];
-
         try {
-            eventSets[EVENT_propertyChangeListener] = new EventSetDescriptor(PredicateValidator.class,
-                    "propertyChangeListener", PropertyChangeListener.class, new String[] { "propertyChange" },
-                    "addPropertyChangeListener", "removePropertyChangeListener");
+            eventSets[EVENT_propertyChangeListener] = new EventSetDescriptor(PredicateValidator.class, "propertyChangeListener", PropertyChangeListener.class, new String[] { "propertyChange" }, "addPropertyChangeListener", "removePropertyChangeListener");
         } catch (IntrospectionException e) {
             Logger.getLogger(JInputValidatorBeanInfo.class.getName()).log(Level.SEVERE, e.getMessage(), e);
         }
-
         return eventSets;
     }
 
     // Method identifiers
     private static final int METHOD_addPropertyChangeListener0 = 0;
+
     private static final int METHOD_getPropertyChangeListeners1 = 1;
+
     private static final int METHOD_removePropertyChangeListener2 = 2;
+
     private static final int METHOD_shouldYieldFocus3 = 3;
+
     private static final int METHOD_shouldYieldFocus4 = 4;
+
     private static final int METHOD_verify5 = 5;
+
     private static final int METHOD_verifyTarget6 = 6;
 
     // Method array
     /* lazy MethodDescriptor */
     private static MethodDescriptor[] getMethodDescriptor() {
         MethodDescriptor[] methods = new MethodDescriptor[7];
-
         try {
-            methods[METHOD_addPropertyChangeListener0] = new MethodDescriptor(JInputValidator.class
-                    .getMethod("addPropertyChangeListener", String.class, PropertyChangeListener.class));
+            methods[METHOD_addPropertyChangeListener0] = new MethodDescriptor(JInputValidator.class.getMethod("addPropertyChangeListener", String.class, PropertyChangeListener.class));
             methods[METHOD_addPropertyChangeListener0].setDisplayName("");
-            methods[METHOD_getPropertyChangeListeners1] = new MethodDescriptor(
-                    JInputValidator.class.getMethod("getPropertyChangeListeners", String.class));
+            methods[METHOD_getPropertyChangeListeners1] = new MethodDescriptor(JInputValidator.class.getMethod("getPropertyChangeListeners", String.class));
             methods[METHOD_getPropertyChangeListeners1].setDisplayName("");
-            methods[METHOD_removePropertyChangeListener2] = new MethodDescriptor(JInputValidator.class
-                    .getMethod("removePropertyChangeListener", String.class, PropertyChangeListener.class));
+            methods[METHOD_removePropertyChangeListener2] = new MethodDescriptor(JInputValidator.class.getMethod("removePropertyChangeListener", String.class, PropertyChangeListener.class));
             methods[METHOD_removePropertyChangeListener2].setDisplayName("");
-            methods[METHOD_shouldYieldFocus3] = new MethodDescriptor(
-                    InputVerifier.class.getMethod("shouldYieldFocus", JComponent.class));
+            methods[METHOD_shouldYieldFocus3] = new MethodDescriptor(InputVerifier.class.getMethod("shouldYieldFocus", JComponent.class));
             methods[METHOD_shouldYieldFocus3].setDisplayName("");
-            methods[METHOD_shouldYieldFocus4] = new MethodDescriptor(
-                    InputVerifier.class.getMethod("shouldYieldFocus", JComponent.class, JComponent.class));
+            methods[METHOD_shouldYieldFocus4] = new MethodDescriptor(InputVerifier.class.getMethod("shouldYieldFocus", JComponent.class, JComponent.class));
             methods[METHOD_shouldYieldFocus4].setDisplayName("");
             methods[METHOD_verify5] = new MethodDescriptor(JInputValidator.class.getMethod("verify", JComponent.class));
             methods[METHOD_verify5].setDisplayName("");
-            methods[METHOD_verifyTarget6] = new MethodDescriptor(
-                    InputVerifier.class.getMethod("verifyTarget", JComponent.class));
+            methods[METHOD_verifyTarget6] = new MethodDescriptor(InputVerifier.class.getMethod("verifyTarget", JComponent.class));
             methods[METHOD_verifyTarget6].setDisplayName("");
         } catch (Exception e) {
             Logger.getLogger(JInputValidatorBeanInfo.class.getName()).log(Level.SEVERE, e.getMessage(), e);
         }
-
         return methods;
     }
 
@@ -90,7 +84,7 @@ class AbstractValidatorBeanInfo extends SimpleBeanInfo {
      */
     @Override
     public EventSetDescriptor[] getEventSetDescriptors() {
-        return getEventSetDescriptor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +96,7 @@ class AbstractValidatorBeanInfo extends SimpleBeanInfo {
      */
     @Override
     public MethodDescriptor[] getMethodDescriptors() {
-        return getMethodDescriptor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,15 +122,6 @@ class AbstractValidatorBeanInfo extends SimpleBeanInfo {
      */
     @Override
     public Image getIcon(int iconKind) {
-        switch (iconKind) {
-            case ICON_COLOR_16x16:
-            case ICON_MONO_16x16:
-                return Toolkit.getDefaultToolkit().createImage(this.getClass().getResource(ICON_NAME_COLOR_16));
-            case ICON_COLOR_32x32:
-            case ICON_MONO_32x32:
-                return Toolkit.getDefaultToolkit().createImage(this.getClass().getResource(ICON_NAME_COLOR_32));
-            default:
-                return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

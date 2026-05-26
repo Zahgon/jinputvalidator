@@ -35,3 +35,8 @@ hs_err_pid*
 /.classpath
 /.vscode/
 /.settings/
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

@@ -31,16 +31,19 @@ public class Validation {
      * A prime number used in hashCode calculations.
      */
     private static final int HASH_PRIME = 79;
+
     /**
      * The type of validation. (f for "field" to avoid conflict with parameter
      * name)
      */
     private final Type fType;
+
     /**
      * The tool tip text to display on the validated component. (f for "field"
      * to avoid conflict with parameter name)
      */
     private final String fMessage;
+
     /**
      * The preferences used to determine the display properties of the
      * validation. (f for "field" to avoid conflict with parameter name)
@@ -54,6 +57,7 @@ public class Validation {
      * states are considered valid.
      */
     public enum Type {
+
         /**
          * Default state with no validation icon or tool tip displayed. If the
          * component being validated has a default tool tip, that tool tip is
@@ -88,7 +92,7 @@ public class Validation {
          * Validation state with an danger icon and tool tip. By default the
          * icon is a letter X in a circle in red. Considered invalid.
          */
-        DANGER,
+        DANGER
     }
 
     /**
@@ -112,10 +116,7 @@ public class Validation {
      * @param message the tool tip text
      * @param preferences the preferences to use; must not be null
      */
-    public Validation(
-        final Type type,
-        final String message,
-        final JInputValidatorPreferences preferences) {
+    public Validation(final Type type, final String message, final JInputValidatorPreferences preferences) {
         this.fType = type;
         this.fMessage = message;
         this.fPreferences = preferences;
@@ -128,9 +129,7 @@ public class Validation {
      *                   must not be null
      * @param preferences the preferences to use; must not be null
      */
-    public Validation(
-        final Validation validation,
-        final JInputValidatorPreferences preferences) {
+    public Validation(final Validation validation, final JInputValidatorPreferences preferences) {
         this(validation.getType(), validation.getMessage(), preferences);
     }
 
@@ -140,7 +139,7 @@ public class Validation {
      * @return the validation type
      */
     public Type getType() {
-        return fType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,7 +149,7 @@ public class Validation {
      * @return the tool tip text
      */
     public String getMessage() {
-        return fMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +158,7 @@ public class Validation {
      * @return the icon text or an empty string if there is no icon to display
      */
     public String getIcon() {
-        return fPreferences.getIcon(fType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,7 +167,7 @@ public class Validation {
      * @return the color to use or the System text color
      */
     public Color getColor() {
-        return fPreferences.getColor(fType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,15 +176,12 @@ public class Validation {
      * @return the font to use
      */
     public Font getFont() {
-        return fPreferences.getFont();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int hashCode() {
-        int hash = HASH_PRIME;
-        hash = HASH_PRIME * hash + Objects.hashCode(this.fType);
-        hash = HASH_PRIME * hash + Objects.hashCode(this.fMessage);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,15 +194,6 @@ public class Validation {
      */
     @Override
     public boolean equals(final Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        return this.hashCode() == obj.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

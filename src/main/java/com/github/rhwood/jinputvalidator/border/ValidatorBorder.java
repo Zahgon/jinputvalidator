@@ -40,15 +40,18 @@ public class ValidatorBorder extends CompoundBorder {
      * Serial version UID. (required since extending java.io.Serializable)
      */
     private static final long serialVersionUID = 1L;
+
     /**
      * The validation to use in the border. (f for "field" to avoid conflict
      * with parameter name)
      */
     private final transient Validation fValidation;
+
     /**
      * The font used to draw the validation icons.
      */
     private Font font;
+
     /**
      * Multiplier to apply to icon width and border width to determine
      * insets and position.
@@ -63,52 +66,20 @@ public class ValidatorBorder extends CompoundBorder {
      * @param originalBorder the original border of the component being
      *                       validated
      */
-    public ValidatorBorder(
-        final Validation validation,
-        final Border originalBorder) {
+    public ValidatorBorder(final Validation validation, final Border originalBorder) {
         this.fValidation = validation;
         this.font = this.fValidation.getFont().deriveFont(Font.BOLD, 0);
         this.outsideBorder = originalBorder;
         this.insideBorder = new AbstractBorder() {
+
             private static final long serialVersionUID = 1L;
 
             /**
              * {@inheritDoc}
              */
             @Override
-            public void paintBorder(
-                final Component c,
-                final Graphics g,
-                final int x,
-                final int y,
-                final int width,
-                final int height) {
-                Insets insets = outsideBorder.getBorderInsets(c);
-                FontMetrics metrics = getFontMetrics(c);
-                int by = (c.getHeight() / 2)
-                    + (metrics.getAscent() / 2)
-                    - insets.top;
-                // border width
-                int bw = Math.max(2, insets.right);
-                // icon width
-                int iw = metrics.stringWidth(validation.getIcon());
-                int bx = x
-                    + width
-                    - Math.round((iw * multiplier) + (bw * multiplier))
-                    + 2;
-                g.translate(bx, by);
-                g.setColor(validation.getColor());
-                g.setFont(font);
-                if (g instanceof Graphics2D) {
-                    Graphics2D g2d = (Graphics2D) g;
-                    g2d.setRenderingHint(
-                            RenderingHints.KEY_TEXT_ANTIALIASING,
-                            RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-                    g2d.setRenderingHint(
-                            RenderingHints.KEY_FRACTIONALMETRICS,
-                            RenderingHints.VALUE_FRACTIONALMETRICS_ON);
-                }
-                g.drawString(validation.getIcon(), x + (iw / 2), y);
+            public void paintBorder(final Component c, final Graphics g, final int x, final int y, final int width, final int height) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -116,21 +87,15 @@ public class ValidatorBorder extends CompoundBorder {
              */
             @Override
             public boolean isBorderOpaque() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
              * {@inheritDoc}
              */
             @Override
-            public Insets getBorderInsets(
-                final Component c,
-                final Insets insets) {
-                FontMetrics metrics = getFontMetrics(c);
-                // icon width
-                int iw = metrics.stringWidth(validation.getIcon());
-                insets.right = Math.round(iw * multiplier);
-                return insets;
+            public Insets getBorderInsets(final Component c, final Insets insets) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }

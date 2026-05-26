@@ -31,11 +31,13 @@ public class VerifyingValidator extends JInputValidator {
      * name)
      */
     private final InputVerifier fVerifier;
+
     /**
      * The validation to use when the verifier returns true. (f for "field"
      * to avoid conflict with parameter name)
      */
     private final Validation fValid;
+
     /**
      * The validation to use when the verifier returns false. (f for "field"
      * to avoid conflict with parameter name)
@@ -54,10 +56,7 @@ public class VerifyingValidator extends JInputValidator {
      *                  {@link InputVerifier#verify(JComponent)}
      *                  method of the verifier returns false
      */
-    public VerifyingValidator(
-        final JComponent component,
-        final InputVerifier verifier,
-        final Validation invalid) {
+    public VerifyingValidator(final JComponent component, final InputVerifier verifier, final Validation invalid) {
         this(component, verifier, invalid, true, true);
     }
 
@@ -78,20 +77,8 @@ public class VerifyingValidator extends JInputValidator {
      *                    {@code false} to always return {@code true} for that
      *                    method.
      */
-    public VerifyingValidator(
-        final JComponent component,
-        final InputVerifier verifier,
-        final Validation invalid,
-        final boolean onInput,
-        final boolean isVerifying) {
-        this(
-            component,
-            verifier,
-            invalid,
-            null,
-            onInput,
-            isVerifying,
-            JInputValidatorPreferences.getPreferences());
+    public VerifyingValidator(final JComponent component, final InputVerifier verifier, final Validation invalid, final boolean onInput, final boolean isVerifying) {
+        this(component, verifier, invalid, null, onInput, isVerifying, JInputValidatorPreferences.getPreferences());
     }
 
     /**
@@ -115,14 +102,7 @@ public class VerifyingValidator extends JInputValidator {
      *                    method.
      * @param preferences the preferences to use to draw the validation icons
      */
-    public VerifyingValidator(
-        final JComponent component,
-        final InputVerifier verifier,
-        final Validation invalid,
-        final Validation valid,
-        final boolean onInput,
-        final boolean isVerifying,
-        final JInputValidatorPreferences preferences) {
+    public VerifyingValidator(final JComponent component, final InputVerifier verifier, final Validation invalid, final Validation valid, final boolean onInput, final boolean isVerifying, final JInputValidatorPreferences preferences) {
         super(component, onInput, isVerifying, preferences);
         this.fVerifier = verifier;
         this.fInvalid = new Validation(invalid, preferences);
@@ -143,12 +123,7 @@ public class VerifyingValidator extends JInputValidator {
      * @return the Validation for the valid or invalid states as appropriate
      */
     @Override
-    protected Validation getValidation(
-        final JComponent input,
-        final JInputValidatorPreferences preferences) {
-        return new Validation(
-            fVerifier.verify(input) ? fValid : fInvalid,
-            preferences);
+    protected Validation getValidation(final JComponent input, final JInputValidatorPreferences preferences) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

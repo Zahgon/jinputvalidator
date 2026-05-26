@@ -17,10 +17,8 @@ package com.github.rhwood.jinputvalidator;
 
 import com.github.rhwood.jinputvalidator.Validation.Type;
 import com.github.rhwood.jinputvalidator.border.ValidatorBorder;
-
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
-
 import javax.swing.InputVerifier;
 import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
@@ -46,35 +44,43 @@ public abstract class JInputValidator extends InputVerifier {
      * The border without validation indicators.
      */
     private final Border originalBorder;
+
     /**
      * The tool tip text without validation indicators.
      */
     private String originalToolTipText = null;
+
     /**
      * The PropertyChangeSupport for this validator.
      */
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+
     /**
      * The current validation state of the component being validated.
      */
     private Validation validation;
+
     /**
      * The previous validation state of the component being validated.
      */
     private Validation oldValidation;
+
     /**
      * The preferences used by this validator.
      */
     private final JInputValidatorPreferences fPreferences;
+
     /**
      * The component being validated. (f for "field" to avoid name clash with
      * parameters)
      */
     private final JComponent fComponent;
+
     /**
      * Flag to prevent re-entrance of {@link #verify(javax.swing.JComponent)}.
      */
     private boolean inVerifyMethod;
+
     /**
      * Flag indicating if this validator is verifying when
      * {@link #verify(javax.swing.JComponent)} is called.
@@ -108,15 +114,8 @@ public abstract class JInputValidator extends InputVerifier {
      *                    {@code false} to always return {@code true} for that
      *                    method.
      */
-    protected JInputValidator(
-        final JComponent component,
-        final boolean onInput,
-        final boolean isVerifying) {
-        this(
-            component,
-            onInput,
-            isVerifying,
-            JInputValidatorPreferences.getPreferences());
+    protected JInputValidator(final JComponent component, final boolean onInput, final boolean isVerifying) {
+        this(component, onInput, isVerifying, JInputValidatorPreferences.getPreferences());
     }
 
     /**
@@ -134,18 +133,12 @@ public abstract class JInputValidator extends InputVerifier {
      *                    method.
      * @param preferences the custom preferences; must not be null
      */
-    protected JInputValidator(
-        final JComponent component,
-        final boolean onInput,
-        final boolean isVerifying,
-        final JInputValidatorPreferences preferences) {
+    protected JInputValidator(final JComponent component, final boolean onInput, final boolean isVerifying, final JInputValidatorPreferences preferences) {
         this.fComponent = component;
         originalBorder = this.fComponent.getBorder();
         originalToolTipText = this.fComponent.getToolTipText();
         if (onInput && this.fComponent instanceof JTextComponent) {
-            addChangeListener(
-                (JTextComponent) this.fComponent,
-                e -> verify(this.fComponent));
+            addChangeListener((JTextComponent) this.fComponent, e -> verify(this.fComponent));
         }
         this.fPreferences = preferences;
         this.fIsVerifying = isVerifying;
@@ -163,7 +156,7 @@ public abstract class JInputValidator extends InputVerifier {
      * @param isVerifying {@code true} if verifying; {@code false} if not
      */
     public void setVerifying(final boolean isVerifying) {
-        this.fIsVerifying = isVerifying;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,7 +166,7 @@ public abstract class JInputValidator extends InputVerifier {
      * @return {@code true} if verifying; {@code false} if not
      */
     public boolean isVerifying() {
-        return fIsVerifying;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,10 +178,7 @@ public abstract class JInputValidator extends InputVerifier {
      *                    validated
      */
     public void setToolTipText(final String toolTipText) {
-        originalToolTipText = toolTipText;
-        if (validation.getType() == Type.NONE) {
-            fComponent.setToolTipText(toolTipText);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,7 +188,7 @@ public abstract class JInputValidator extends InputVerifier {
      * @return the tool tip text
      */
     public String getToolTipText() {
-        return originalToolTipText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +198,7 @@ public abstract class JInputValidator extends InputVerifier {
      * @return the current validation; will not be null
      */
     public final Validation getValidation() {
-        return validation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,9 +208,7 @@ public abstract class JInputValidator extends InputVerifier {
      * @param preferences preferences to use for creating the validation
      * @return the validation for the current state; must never be null
      */
-    protected abstract Validation getValidation(
-        JComponent input,
-        JInputValidatorPreferences preferences);
+    protected abstract Validation getValidation(JComponent input, JInputValidatorPreferences preferences);
 
     /**
      * {@inheritDoc}
@@ -237,28 +225,7 @@ public abstract class JInputValidator extends InputVerifier {
      */
     @Override
     public boolean verify(final JComponent input) {
-        oldValidation = validation;
-        validation = getValidation(input, fPreferences);
-        if (!inVerifyMethod && !validation.equals(oldValidation)) {
-            inVerifyMethod = true;
-            if (validation.getType() == Type.NONE) {
-                input.setBorder(originalBorder);
-                input.setToolTipText(originalToolTipText);
-            } else {
-                input.setBorder(
-                    new ValidatorBorder(validation, originalBorder));
-                input.setToolTipText(validation.getMessage());
-            }
-            input.validate();
-            pcs.firePropertyChange("validation", oldValidation, validation);
-            inVerifyMethod = false;
-        }
-        if (fIsVerifying) {
-            // WARNING or DANGER are false, all others are true
-            return validation.getType() != Type.WARNING
-                && validation.getType() != Type.DANGER;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,7 +234,7 @@ public abstract class JInputValidator extends InputVerifier {
      * @return the validated component
      */
     protected JComponent getComponent() {
-        return fComponent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,7 +244,7 @@ public abstract class JInputValidator extends InputVerifier {
      * @return the support
      */
     protected PropertyChangeSupport getPropertyChangeSupport() {
-        return pcs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -288,16 +255,7 @@ public abstract class JInputValidator extends InputVerifier {
      * @return the modified input or an empty string if input was null
      */
     protected final String trimHtmlTags(final String input) {
-        String output = input != null ? input.trim() : "";
-        String prefix = "<html>";
-        String suffix = "</html>";
-        if (output.startsWith(prefix)) {
-            output = output.substring(prefix.length());
-        }
-        if (output.endsWith(suffix)) {
-            output = output.substring(0, output.length() - suffix.length());
-        }
-        return output.trim();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,7 +267,7 @@ public abstract class JInputValidator extends InputVerifier {
      * @return a new Validation with Type.NONE
      */
     public final Validation getNoneValidation() {
-        return new Validation(Type.NONE, getToolTipText(), fPreferences);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -317,9 +275,8 @@ public abstract class JInputValidator extends InputVerifier {
      *
      * @param listener the listener to add
      */
-    public void addPropertyChangeListener(
-        final PropertyChangeListener listener) {
-        pcs.addPropertyChangeListener(listener);
+    public void addPropertyChangeListener(final PropertyChangeListener listener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,10 +285,8 @@ public abstract class JInputValidator extends InputVerifier {
      * @param propertyName the property to listen to
      * @param listener the listener to add
      */
-    public void addPropertyChangeListener(
-        final String propertyName,
-        final PropertyChangeListener listener) {
-        pcs.addPropertyChangeListener(propertyName, listener);
+    public void addPropertyChangeListener(final String propertyName, final PropertyChangeListener listener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,9 +294,8 @@ public abstract class JInputValidator extends InputVerifier {
      *
      * @param listener the listener to remove
      */
-    public void removePropertyChangeListener(
-        final PropertyChangeListener listener) {
-        pcs.removePropertyChangeListener(listener);
+    public void removePropertyChangeListener(final PropertyChangeListener listener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -351,10 +305,8 @@ public abstract class JInputValidator extends InputVerifier {
      * @param propertyName the property listened to
      * @param listener the listener to remove
      */
-    public void removePropertyChangeListener(
-        final String propertyName,
-        final PropertyChangeListener listener) {
-        pcs.removePropertyChangeListener(propertyName, listener);
+    public void removePropertyChangeListener(final String propertyName, final PropertyChangeListener listener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -363,7 +315,7 @@ public abstract class JInputValidator extends InputVerifier {
      * @return the listeners
      */
     public PropertyChangeListener[] getPropertyChangeListeners() {
-        return pcs.getPropertyChangeListeners();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -373,16 +325,15 @@ public abstract class JInputValidator extends InputVerifier {
      * @param propertyName the property listened to
      * @return the listeners
      */
-    public PropertyChangeListener[] getPropertyChangeListeners(
-        final String propertyName) {
-        return pcs.getPropertyChangeListeners(propertyName);
+    public PropertyChangeListener[] getPropertyChangeListeners(final String propertyName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void addChangeListener(
-        final JTextComponent component,
-        final ChangeListener changeListener) {
+    private void addChangeListener(final JTextComponent component, final ChangeListener changeListener) {
         DocumentListener listener = new DocumentListener() {
+
             private int lastChange = 0;
+
             private int lastNotifiedChange = 0;
 
             /**
@@ -390,7 +341,7 @@ public abstract class JInputValidator extends InputVerifier {
              */
             @Override
             public void insertUpdate(final DocumentEvent e) {
-                changedUpdate(e);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -398,7 +349,7 @@ public abstract class JInputValidator extends InputVerifier {
              */
             @Override
             public void removeUpdate(final DocumentEvent e) {
-                changedUpdate(e);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -406,14 +357,7 @@ public abstract class JInputValidator extends InputVerifier {
              */
             @Override
             public void changedUpdate(final DocumentEvent e) {
-                lastChange++;
-                SwingUtilities.invokeLater(() -> {
-                    if (lastNotifiedChange != lastChange) {
-                        lastNotifiedChange = lastChange;
-                        changeListener
-                            .stateChanged(new ChangeEvent(component));
-                    }
-                });
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
         component.addPropertyChangeListener("document", e -> {
